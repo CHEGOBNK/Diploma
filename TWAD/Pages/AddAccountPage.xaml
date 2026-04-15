@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             xmlns:vm="clr-namespace:TWAD.ViewModels"
+             xmlns:services="clr-namespace:TWAD.Services"
+             xmlns:mi="http://www.enisn-projects.io/dotnet/maui/uraniumui/icons/material"
+             x:Class="TWAD.Pages.AddAccountPage"
+             x:DataType="vm:AddAccountViewModel"
+             Title="Add account">
+
+    <Grid RowDefinitions="*, Auto" Padding="16">
+        
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="20">
+                <!-- ── ERROR BANNER ── -->
+                <m:CardView IsVisible="{Binding HasError}"
+                            BackgroundColor="{AppThemeBinding Light=#FFDADA, Dark=#601410}"
+                            Padding="12">
+                    <Label Text="{Binding ErrorText}" TextColor="{AppThemeBinding Light=#410002, Dark=#FFB4AB}" />
+                </m:CardView>
+
+                <!-- ── MODE: SCAN ── -->
+                <VerticalStackLayout IsVisible="{Binding IsScanning}" Spacing="16">
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Button Text="File" ImageSource="{mi:Icon FileUpload}" 
+                                Command="{Binding ScanFromImageCommand}" />
+                        <Button Text="Manual" ImageSource="{mi:Icon Edit}" 
+                                Command="{Binding ChangeModeCommand}" CommandParameter="manual" />
+                        <Button Text="Paste" ImageSource="{mi:Icon ContentPaste}" 
+                                Command="{Binding ChangeModeCommand}" CommandParameter="uri" />
+                    </HorizontalStackLayout>
+
+                    <ContentView x:Name="CameraContainer" HeightRequest="300" BackgroundColor="Black" />
+                </VerticalStackLayout>
+
+                <!-- ── MODE: MANUAL ── -->
+                <VerticalStackLayout IsVisible="{Binding IsManual}" Spacing="12">
+                    <Label Text="Manual Entry" FontAttributes="Bold" FontSize="18" />
+                    <m:TextField Title="Issuer" Text="{Binding Issuer, Mode=TwoWay}" />
+                    <m:TextField Title="Account" Text="{Binding Label, Mode=TwoWay}" />
+                    <m:TextField Title="Secret Key" Text="{Binding Secret, Mode=TwoWay}" />
+                </VerticalStackLayout>
+
+                <!-- ── MODE: PASTE URI ── -->
+                <VerticalStackLayout IsVisible="{Binding IsUriEntry}" Spacing="12">
+                    <Label Text="Paste URI" FontAttributes="Bold" FontSize="18" />
+                    <m:TextField Title="otpauth://..." Text="{Binding UriText, Mode=TwoWay}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ── GLOBAL ACTIONS (Bottom) ── -->
+        <VerticalStackLayout Grid.Row="1" Spacing="10" Padding="0,10,0,0">
+            <!-- Save/Import Button -->
+            <Button Text="Save Account" 
+                    IsVisible="{Binding IsManual}"
+                    Command="{Binding SaveManualCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White" />
+            
+            <Button Text="Import URI" 
+                    IsVisible="{Binding IsUriEntry}"
+                    Command="{Binding SaveUriCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White" />
+
+            <!-- Back/Cancel Button -->
+            <Button Text="Back"
+                    Command="{Binding ChangeModeCommand}" 
+                    CommandParameter="cancel"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Primary}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

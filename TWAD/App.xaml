@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:converters="clr-namespace:TWAD.Converters"
+             x:Class="TWAD.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <converters:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+            <converters:BoolToStringConverter x:Key="BoolToStringConverter" />
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary x:Name="appColors"
+                                    Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary x:Name="appStyles"
+                                    Source="Resources/Styles/Styles.xaml" />
+                <material:StyleResource
+                    ColorsOverride="{x:Reference appColors}"
+                    BasedOn="{x:Reference appStyles}" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

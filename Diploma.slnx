@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TWAD.Core.Tests/TWAD.Core.Tests.csproj" />
+  <Project Path="TWAD.Core/TWAD.Core.csproj" />
+  <Project Path="TWAD/TWAD.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

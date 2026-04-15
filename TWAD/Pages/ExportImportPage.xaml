@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:vm="clr-namespace:TWAD.ViewModels"
+             x:Class="TWAD.Pages.ExportImportPage"
+             x:DataType="vm:ExportImportViewModel"
+             Title="Backup &amp; restore">
+
+    <Grid RowDefinitions="*, Auto" Padding="24">
+        
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="24">
+                <Label Text="Backup &amp; restore"
+                       FontSize="22" FontAttributes="Bold" />
+
+                <Label Text="Export saves all your accounts to a JSON file. Keep it somewhere safe — it contains your secret keys."
+                       FontSize="14" Opacity="0.8" />
+
+                <!-- Options -->
+                <VerticalStackLayout Spacing="8">
+                    <HorizontalStackLayout Spacing="12">
+                        <CheckBox IsChecked="{Binding IsEncrypted}" />
+                        <Label Text="Encrypt backup" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="12">
+                        <CheckBox IsChecked="{Binding IsJsonExport}" />
+                        <Label Text="Use JSON format (else URI list)" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <Button Text="Export to file"
+                        Command="{Binding ExportCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        HeightRequest="48" />
+
+                <Button Text="Import from file"
+                        Command="{Binding ImportCommand}"
+                        BackgroundColor="Transparent"
+                        BorderColor="{StaticResource Primary}"
+                        BorderWidth="1"
+                        TextColor="{StaticResource Primary}"
+                        HeightRequest="48" />
+
+                <m:CardView IsVisible="{Binding HasStatus}" Padding="12">
+                    <Label Text="{Binding StatusText}" FontSize="14" HorizontalOptions="Center" />
+                </m:CardView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="1"
+                Text="Back"
+                Command="{Binding GoBackCommand}"
+                BackgroundColor="Transparent"
+                TextColor="{StaticResource Primary}"
+                Margin="0,16,0,0" />
+        
+    </Grid>
+</ContentPage>
